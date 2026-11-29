@@ -1,3 +1,3 @@
-# AZenith GameSpace BGM: MediaPlayer reads bgm_tracks via fd
-allow mediaserver system_app_data_file:dir { search getattr };
-allow mediaserver system_app_data_file:file { read getattr open map };
+# AZenith GameSpace BGM: MediaPlayer reads the track through an fd the app hands over.
+# Read-only on purpose: `open` on system_app_data_file is a neverallow in AOSP domain.te.
+allow mediaserver system_app_data_file:file { read getattr map };
