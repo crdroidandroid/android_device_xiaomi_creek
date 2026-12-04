@@ -117,3 +117,7 @@ dontaudit azenith vdc_exec:file { getattr open read execute execute_no_trans };
 # AZenith runtime data access
 allow azenith azenith_data_file:dir { create search read write open getattr setattr add_name remove_name };
 allow azenith azenith_data_file:file { create read write open getattr setattr unlink };
+
+# thermal relax: boot_id for saved-state tagging, thermal zone symlinks
+allow azenith proc_random:file r_file_perms;
+allow azenith sysfs_thermal:lnk_file r_file_perms;
