@@ -741,3 +741,8 @@ PRODUCT_PACKAGES += \
 
 # AZenith Game Space
 PRODUCT_PACKAGES += AZenithGameSpace
+
+# AAudio burst and voicecall tuning
+PRODUCT_VENDOR_PROPERTIES += \
+    aaudio.hw_burst_min_usec=2000 \
+    persist.audio.fluence.voicecall=false
