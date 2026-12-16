@@ -197,10 +197,14 @@ TARGET_USERIMAGES_USE_EXT4              := true
 TARGET_USERIMAGES_USE_F2FS              := true
 
 # EROFS & Ramdisk Compression Tunables
+# PCLUSTER 256K + shared duplicate blocks (stable SM6225 trees): bigger
+# clusters compress better and read back in fewer IOs; -E legacy-compress
+# keeps old erofs mounts mountable.
 BOARD_EROFS_PAGESIZE                    := 4096
 BOARD_RAMDISK_USE_LZ4                   := true
 BOARD_EROFS_COMPRESSOR                  := lz4
-BOARD_EROFS_PCLUSTER_SIZE               := 16384
+BOARD_EROFS_PCLUSTER_SIZE               := 262144
+BOARD_EROFS_SHARE_DUP_BLOCKS            := true
 BOARD_EROFS_COMMAND_LINE                := -zlz4hc,9 -E legacy-compress
 
 

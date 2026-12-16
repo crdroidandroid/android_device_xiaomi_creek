@@ -1,5 +1,9 @@
 <manifest version="1.0" type="device">
     <!-- Codec2 HAL service -->
+    <!-- The "dolby" instance is deliberately NOT declared here: the Lunaris
+         dolbycodec2 service SIGSEGV/SIGABRTs on A16 (see the cold-boot crash
+         buffer of the 12-16 logcat) and takes mediacodeclist down with it.
+         Dolby audio effects still work through the audio HAL path. -->
     <hal format="hidl">
         <name>android.hardware.media.c2</name>
         <transport>hwbinder</transport>
@@ -7,7 +11,6 @@
         <interface>
             <name>IComponentStore</name>
             <instance>default</instance>
-            <instance>dolby</instance>
             <instance>software</instance>
         </interface>
     </hal>

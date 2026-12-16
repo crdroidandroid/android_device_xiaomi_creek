@@ -24,3 +24,7 @@ ro.vendor.wlan.chip     u:object_r:vendor_wlan_chip_prop:s0
 ro.vendor.wlan.family   u:object_r:vendor_wlan_chip_prop:s0
 ro.vendor.wlan.bdf      u:object_r:vendor_wlan_chip_prop:s0
 ro.vendor.oem.btmac     u:object_r:vendor_bluetooth_prop:s0
+
+# Audio: sixth-mic tuning flag read by the audio HAL. Unlabeled props fall to
+# default_prop and the HAL logs "Access denied finding property" per read.
+sixth.tuning.func        u:object_r:vendor_audio_prop:s0

@@ -1,5 +1,8 @@
 allow init debugfs_tracing_debug:dir mounton;
-allow init proc:file { setattr };
+allow init proc:file { setattr relabelfrom };
+# DT2W node: after restorecon the node carries proc_tp_gesture, so init needs
+# setattr on that label too for the chown/chmod re-apply at boot-completed.
+allow init proc_tp_gesture:file { relabelfrom relabto setattr open read getattr };
 allow init hal_fingerprint_default:process ptrace;
 allow init sysfs:file setattr;
 allow init vendor_sysfs_memory:file { write open };

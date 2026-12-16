@@ -6,6 +6,10 @@ genfscon sysfs /devices/platform/soc/soc:ant_check_div/wakeup/wakeup1 u:object_r
 
 # Battery
 genfscon sysfs /class/qcom-battery/quick_charge_type                                u:object_r:vendor_sysfs_battery_supply:s0
+# USB-audio charge-current toggle: init.qcom.usb.rc writes it on
+# vendor.audio.usb_cctoggle; without this label the write is denied
+# (init only holds setattr on generic sysfs, not write).
+genfscon sysfs /class/qcom-battery/screen_cctog                                     u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb u:object_r:vendor_sysfs_usb_supply:s0

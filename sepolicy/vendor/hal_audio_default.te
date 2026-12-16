@@ -1,0 +1,3 @@
+# The audio HAL polls the sixth-mic tuning flag; without this it logs
+# "Access denied finding property sixth.tuning.func" on every read.
+get_prop(hal_audio_default, vendor_audio_prop)

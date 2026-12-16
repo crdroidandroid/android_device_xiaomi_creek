@@ -256,6 +256,7 @@ ro.vendor.beluga.s=0x900
 ro.vendor.beluga.t=0x240
 ro.vendor.extension_library=libqti-perfd-client.so
 ro.vendor.perf-hal.ver=2.3
+ro.vendor.perf.scroll_opt=1
 ro.vendor.qspm.enable=true
 vendor.pasr.activemode.enabled=true
 vendor.perf.framepacing.enable=1
@@ -298,6 +299,9 @@ debug.sf.enable_advanced_sf_phase_offset=1
 debug.sf.disable_backpressure=1
 debug.sf.treat_170m_as_sRGB=1
 debug.sf.enable_egl_image_tracker=0
+# Perf: no HWC strategy prediction, skip backpressure on high fps
+debug.sf.predict_hwc_composition_strategy=0
+debug.sf.frame_rate_multiple_threshold=60
 debug.sf.high_fps_early_gl_phase_offset_ns=-5000000
 debug.sf.high_fps_early_phase_offset_ns=-5000000
 debug.sf.high_fps_late_app_phase_offset_ns=1000000

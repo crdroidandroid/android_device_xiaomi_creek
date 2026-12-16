@@ -111,6 +111,12 @@ on property:sys.boot_completed=1
     chmod 0771 /data/media/0/Android/data
     chown media_rw media_rw /data/media/0/Android/obb
     chmod 0771 /data/media/0/Android/obb
+    # DT2W: lct_tp may probe after the "on boot" block ran (late module
+    # load), leaving /proc/tp_gesture root-owned 0444. Re-apply so the
+    # Power HAL's background retry can write it.
+    chown system system /proc/tp_gesture
+    chmod 0644 /proc/tp_gesture
+    restorecon /proc/tp_gesture
 
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
@@ -242,7 +248,8 @@ on boot
     # DT2W
     chown system system /proc/tp_gesture
     chmod 0644 /proc/tp_gesture
-    
+    restorecon /proc/tp_gesture
+
 #USB controller configuration
     setprop vendor.usb.rndis.func.name "gsi"
     setprop vendor.usb.rmnet.func.name "gsi"
