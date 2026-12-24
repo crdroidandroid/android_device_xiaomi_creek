@@ -205,7 +205,7 @@ bool isDeviceSpecificModeSupported(Mode type, bool* _aidl_return) {
 
 bool setDeviceSpecificMode(Mode type, bool enabled) {
     switch (type) {
-        case Mode::DOUBLE_TAP_TO_WAKE:
+        case Mode::DOUBLE_TAP_TO_WAKE: {
             // Primary path: /proc/tp_gesture (lct_tp). Writes are retried in
             // the background, so this returns success even when the node has
             // not appeared yet -- the worker applies it as soon as it can.
@@ -235,6 +235,7 @@ bool setDeviceSpecificMode(Mode type, bool enabled) {
                 return false;
             }
             return true;
+        }
         default:
             return false;
     }
