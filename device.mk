@@ -735,13 +735,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/perf/powerhint_manual.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint_manual.json
 
-# AZenith integration
-PRODUCT_PACKAGES += \
-    vendor.azenith-service
-
-# AZenith Game Space
-PRODUCT_PACKAGES += AZenithGameSpace
-
 # AAudio burst and voicecall tuning
 PRODUCT_VENDOR_PROPERTIES += \
     aaudio.hw_burst_min_usec=2000 \
