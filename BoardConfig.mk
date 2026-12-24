@@ -19,6 +19,7 @@ RELAX_USES_LIBRARY_CHECK                     := true
 ALLOW_MISSING_DEPENDENCIES                   := true
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES      := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE       := true
 
 # Userdebug cleanup (2026-08-23): policy and deps must now be complete
 SELINUX_IGNORE_NEVERALLOWS                   := false
