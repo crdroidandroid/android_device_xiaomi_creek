@@ -6,10 +6,6 @@ genfscon sysfs /devices/platform/soc/soc:ant_check_div/wakeup/wakeup1 u:object_r
 
 # Battery
 genfscon sysfs /class/qcom-battery/quick_charge_type                                u:object_r:vendor_sysfs_battery_supply:s0
-# USB-audio charge-current toggle: init.qcom.usb.rc writes it on
-# vendor.audio.usb_cctoggle; without this label the write is denied
-# (init only holds setattr on generic sysfs, not write).
-genfscon sysfs /class/qcom-battery/screen_cctog                                     u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb u:object_r:vendor_sysfs_usb_supply:s0
@@ -106,3 +102,18 @@ genfscon sysfs /devices/platform/soc/soc:rt_pd_manager/extcon u:object_r:vendor_
 # XiaomiParts: touch report rate
 genfscon sysfs /devices/platform/goodix_ts.0/switch_report_rate u:object_r:vendor_sysfs_touch_rate:s0
 genfscon sysfs /devices/virtual/touch/touch_dev/switch_report_rate u:object_r:vendor_sysfs_touch_rate:s0
+
+# Longcheer charger (lc_chg_manager): nodes written by FastCharge
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/battery/charge_control_limit u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/battery/smart_chg u:object_r:vendor_sysfs_battery_supply:s0
+# Its wakeup sources, read by system_suspend
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:lc_chg_manager/power_supply/usb/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a80000.i2c/i2c-0/0-0028/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a80000.i2c/i2c-0/0-0061/power_supply/sc-cp-master/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-1/1-0061/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-1/1-0061/4a84000.i2c:xm_subpmic_base:subpmic_cid/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-1/1-0062/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-1/1-0062/tcpc/type_c_port0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.spi/spi_master/spi0/spi0.0/omnivision_tcm.0/wakeup u:object_r:sysfs_wakeup:s0
