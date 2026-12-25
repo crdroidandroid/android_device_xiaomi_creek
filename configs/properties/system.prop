@@ -35,4 +35,5 @@ debug.egl.callstack=false
 debug.egl.trace=0
 debug.hwui.skip_eglmanager_telemetry=true
 
-
+# Radio
+ro.telephony.default_network=22,22
