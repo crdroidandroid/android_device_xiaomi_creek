@@ -1,0 +1,73 @@
+# AZenith GameSpace daemon (vendor.azenith-service)
+#
+# The daemon tracks the foreground app over binder, applies CPU/GPU/I/O
+# profiles while a game is in the foreground, and reverts to the boot baseline
+# when it closes. It publishes the vendor.azenith.IAZenithService AIDL service
+# the GameSpace manager talks to.
+
+type azenith_service, domain;
+type azenith_service_exec, exec_type, vendor_file_type, file_type;
+
+# The service reads/writes sysfs and procfs tunables and forks `cmd`/`am`.
+allow azenith_service self:capability { dac_override dac_read_search kill setgid setuid sys_nice sys_ptrace };
+
+# Entry point
+allow azenith_service azenith_service_exec:file { entrypoint execute getattr map read };
+allow init azenith_service_exec:file { execute getattr open read };
+allow init azenith_service:process { noatsecure rlimitinh siginh transition };
+
+# servicemanager: publish and find the AIDL service
+allow azenith_service servicemanager:binder { call transfer };
+allow servicemanager azenith_service:dir search;
+allow servicemanager azenith_service:file { open read getattr };
+allow azenith_service az_service:service_manager { add find };
+
+# The GameSpace app (platform_app / priv_app) calls the daemon over binder.
+binder_call(platform_app, azenith_service)
+binder_call(priv_app, azenith_service)
+allow platform_app azenith_service:dir search;
+allow platform_app azenith_service:file { open read getattr };
+allow priv_app azenith_service:dir search;
+allow priv_app azenith_service:file { open read getattr };
+binder_call(azenith_service, platform_app)
+binder_call(azenith_service, priv_app)
+
+# Binder traffic with system_server (IProcessObserver, ActivityManager)
+binder_call(system_server, azenith_service)
+binder_call(azenith_service, system_server)
+allow azenith_service system_server:fd use;
+allow azenith_service system_server:fifo_file write;
+
+# Services the daemon resolves: activity manager, package manager, window,
+# power, display, notification, settings, battery, permission.
+allow azenith_service {
+    activity_service
+    package_service
+    window_service
+    power_service
+    display_service
+    notification_service
+    settings_service
+    battery_service
+    permission_service
+}:service_manager find;
+
+# sysfs/procfs tuning nodes (CPU governor, frequencies, GPU devfreq, bus DCVS,
+# schedtune, VM tunables) and process checks.
+allow azenith_service sysfs:dir search;
+allow azenith_service sysfs:file { getattr open read setattr write };
+allow azenith_service sysfs_devices_system_cpu:file { setattr write };
+allow azenith_service proc:dir search;
+allow azenith_service proc:file { getattr open read write };
+allow azenith_service proc_sched:file { getattr open read setattr write };
+
+# Forks `cmd`, `am`, `settings`, `service`, `renice`, `vdc` from vendor_toolbox.
+allow azenith_service vendor_shell_exec:file { execute execute_no_trans getattr map open read };
+allow azenith_service vendor_toolbox_exec:file { execute execute_no_trans getattr map open read };
+allow azenith_service system_file:file { execute execute_no_trans getattr map open read };
+allow azenith_service vendor_file:file execute_no_trans;
+
+# Runtime data: game list, per-game configs, state file, bypass diagnostics.
+allow azenith_service az_data_file:dir { add_name create getattr open read search write };
+allow azenith_service az_data_file:file { create getattr open read rename write };
+allow azenith_service az_data_file:file { append unlink };

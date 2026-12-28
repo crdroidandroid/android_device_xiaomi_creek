@@ -1,0 +1,16 @@
+# AZenith GameSpace daemon. Starts on boot-completed when the master switch is
+# on (persist.sys.azenithIntg.state=1), which is what the GameSpace manager
+# also sets when the user enables it.
+service azenith-service /vendor/bin/hw/vendor.azenith-service
+    class main
+    user root
+    group root system shell readproc sdcard_r sdcard_rw media_rw
+    capabilities SYS_NICE DAC_OVERRIDE KILL SYS_ADMIN NET_ADMIN SYS_PTRACE
+    seclabel u:r:azenith_service:s0
+    disabled
+
+on property:sys.boot_completed=1 && property:persist.sys.azenithIntg.state=1
+    start azenith-service
+
+on property:persist.sys.azenithIntg.state=0
+    stop azenith-service

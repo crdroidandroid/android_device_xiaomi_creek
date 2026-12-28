@@ -1,0 +1,4 @@
+# AZenith GameSpace daemon AIDL service. A dedicated label because
+# default_android_service add is neverallow-protected for vendor domains in
+# this tree (see hal_nfc_default.te for the same problem with the NFC HAL).
+vendor.azenith.IAZenithService/default  u:object_r:az_service:s0

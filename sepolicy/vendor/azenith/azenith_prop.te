@@ -1,0 +1,16 @@
+# AZenith daemon properties. `persist.sys.*` is platform-owned in
+# plat_property_contexts (system_prop), and a vendor property context cannot
+# override a platform prefix - the build rejects the overlap. So the daemon is
+# granted read/write on system_prop itself, which is what the upstream
+# sepolicyguide.md prescribes.
+allow azenith_service system_prop:property_service set;
+set_prop(azenith_service, system_prop)
+get_prop(azenith_service, system_prop)
+
+# The manager app reads the same properties to show live state.
+get_prop(platform_app, system_prop)
+get_prop(priv_app, system_prop)
+
+# Reading the property value from the file side (the daemon maps the
+# property area to read props without a fork).
+allow azenith_service system_prop:file { getattr map open read };

@@ -1,0 +1,3 @@
+# Runtime data for the AZenith daemon: /data/system/AZenithInt (game list,
+# per-game configs, state, bypass diagnostics).
+type az_data_file, file_type, data_file_type, core_data_file_type;

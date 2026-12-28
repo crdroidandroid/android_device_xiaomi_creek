@@ -1,0 +1,9 @@
+# AZenithGameSpace manager (zx.azenith) reaches the daemon over binder.
+#
+# The app is a platform-signed privileged app with
+# sharedUserId="android.uid.system", so it lands in platform_app and already
+# holds the permissions it needs; the only thing policy has to grant is the
+# binder call into the daemon domain (covered in azenith_service.te) and the
+# service-manager lookup for the vendor AIDL service.
+allow platform_app az_service:service_manager find;
+allow priv_app az_service:service_manager find;
