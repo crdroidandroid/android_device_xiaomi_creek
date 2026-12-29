@@ -8,15 +8,14 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from LineageOS common configuration
+WITH_GMS := false
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit the hardware configuration for the actual device
 $(call inherit-product, device/xiaomi/creek/device.mk)
 
-# Google Apps
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
-
-# Google Apps
+# Google Apps: vendor/gms (via the crDroid GMS product) provides them; the
+# separate vendor/gapps tree conflicts with it at build time.
 
 # Inherit FastCharge configurations
 
