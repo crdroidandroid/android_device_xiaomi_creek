@@ -20,7 +20,7 @@ $(call inherit-product, device/xiaomi/creek/device.mk)
 # Inherit FastCharge configurations
 
 # Include our private certificate
--include vendor/lineage-priv/keys/keys.mk
+-include vendor/synkaeon-priv/keys/keys.mk
 
 # additional features can be added here
 -include device/xiaomi/creek/features.mk
