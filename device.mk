@@ -339,13 +339,13 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 
 # AZenith GameSpace: performance daemon + manager app
-$(call inherit-product, $(DEVICE_PATH)/azenith.mk)
+$(call inherit-product, $(LOCAL_PATH)/azenith.mk)
 PRODUCT_PACKAGES += \
     vendor.azenith-service \
     AZenithGameSpace
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/init.azenith.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/azenith.rc
+    $(LOCAL_PATH)/init.azenith.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/azenith.rc
 
 # Init scripts
 PRODUCT_PACKAGES += \
